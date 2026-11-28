@@ -1,0 +1,43 @@
+/**
+ * @file _tokens.css
+ * Desain Token Standar Industri CSS (W3C CSS Custom Properties)
+ * Palet Warna Romantis Hangat (Warm Blossom White, Soft Petal Pink, & Crimson Rose)
+ */
+
+:root {
+  /* Default: Warm Romantic Blossom (Putih Kelopak Bersih, Pink Lembut, Aksen Mawar Kemerahan) */
+  --color-bg-primary: #FFF9FA;
+  --color-bg-surface: #FDF0F3;
+  --color-bg-elevated: rgba(253, 240, 243, 0.90);
+  --color-text-primary: #3A1E24;
+  --color-text-secondary: #7A4B56;
+  --color-accent-primary: #C53D5C;
+  --color-accent-warm: #E85D75;
+  --color-border-subtle: #F4D3D9;
+  --shadow-card: 0 0.5rem 1.75rem -0.25rem rgba(197, 61, 92, 0.10);
+
+  /* Dimensi & Kurva Transisi Ramah GPU */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms ease;
+  --transition-normal: 260ms var(--ease-spring);
+  --transition-theme: 300ms ease;
+
+  /* Tipografi Proporsional Fluid Clamp */
+  --font-size-hero-title: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --font-size-section-title: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  --font-size-body: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+}
+
+/* Cozy Velvet Midnight Rose Dark Theme Override */
+[data-theme="dark"] {
+  --color-bg-primary: #1A0F13;
+  --color-bg-surface: #28151B;
+  --color-bg-elevated: rgba(40, 21, 27, 0.90);
+  --color-text-primary: #FFF0F3;
+  --color-text-secondary: #DCAEB8;
+  --color-accent-primary: #FF6B8B;
+  --color-accent-warm: #FF859D;
+  --color-border-subtle: #4A242F;
+  --shadow-card: 0 0.5rem 1.75rem -0.25rem rgba(0, 0, 0, 0.50);
+}
+

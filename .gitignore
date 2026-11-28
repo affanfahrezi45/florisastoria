@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Production build outputs (agar tidak dobel dengan file asli di public)
+dist/
+dist-ssr/
+
+# Environment files
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -1,0 +1,96 @@
+/**
+ * @file _grid-catalog.css
+ * Tata Letak Box Bunga CSS Grid 2 Dimensi (Baris & Kolom Simultan)
+ * Spesifisitas rendah, Mobile-First, Responsive
+ */
+
+.flower-catalog {
+  position: relative;
+  width: 100%;
+}
+
+.flower-catalog__header {
+  margin-bottom: 2rem;
+}
+
+.flower-catalog__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .flower-catalog__controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Kategori / Filter Region Tabs */
+.flower-catalog__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.flower-catalog__tab-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  border: 0.0625rem solid var(--color-border-subtle);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.flower-catalog__tab-btn:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-text-primary);
+}
+
+.flower-catalog__tab-btn--active {
+  background-color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  color: #FFF9FA;
+  box-shadow: 0 2px 8px rgba(197, 61, 92, 0.20);
+}
+
+/* ==========================================================================
+   CSS GRID 2 DIMENSI (Baris & Kolom Bersamaan) Sesuai Standar Industri #5
+   ========================================================================== */
+.flower-grid-2d {
+  display: grid;
+  /* Mobile-First: 1 kolom penuh di layar kecil */
+  grid-template-columns: minmax(0, 1fr);
+  /* Mengatur tinggi baris otomatis yang setara (2 Dimensi: Kolom + Baris) */
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+/* Tablet (>= 42rem / 672px): Grid 2 Kolom x Multi-Baris */
+@media (min-width: 42rem) {
+  .flower-grid-2d {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+/* Desktop (>= 64rem / 1024px): Grid 3 Kolom x Multi-Baris */
+@media (min-width: 64rem) {
+  .flower-grid-2d {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+

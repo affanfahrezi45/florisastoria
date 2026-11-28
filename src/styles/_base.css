@@ -1,0 +1,91 @@
+/**
+ * @file _base.css
+ * Reset Modern, Tipografi Dasar, Aksesibilitas Keyboard, & prefers-reduced-motion
+ * Standar Industri CSS #2 (Low Specificity) & #7 (WCAG 2.1 AA)
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 100%;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  transition: background-color var(--transition-theme), color var(--transition-theme);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* Headings dengan Font Serif Editorial Klasik */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+p {
+  color: var(--color-text-secondary);
+}
+
+/* Seleksi Teks Bernuansa Romantis Mawar */
+::selection {
+  background-color: var(--color-accent-primary);
+  color: #FFF9FA;
+}
+
+/* Aksesibilitas: Skip Link untuk Pengguna Keyboard (WCAG AA) */
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1.5rem;
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-accent-primary);
+  color: #FFF9FA;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  box-shadow: 0 0.5rem 1rem rgba(197, 61, 92, 0.25);
+  transition: top 200ms ease;
+}
+
+.skip-link:focus-visible {
+  top: 1.5rem;
+  outline: 0.1875rem solid var(--color-text-primary);
+}
+
+/* Fokus Outline Universal Aksesibel */
+:focus-visible {
+  outline: 0.1875rem solid var(--color-accent-warm);
+  outline-offset: 0.1875rem;
+}
+
+/* Menghormati Preferensi Pengguna Sensitif Gerakan (Standar Industri #7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
