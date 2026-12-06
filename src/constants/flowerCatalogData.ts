@@ -5,7 +5,7 @@
  * Seluruh foto bunga secara ketat hanya menampilkan gambar objek bunga itu sendiri (close-up/macro).
  */
 
-import { FlowerItem, EvolutionPillar, StoryPhilosophy } from '../types/flower.types';
+import { FlowerItem, StoryPhilosophy } from '../types/flower.types';
 
 export const FLOWER_CATALOG: readonly FlowerItem[] = [
   {
@@ -200,62 +200,20 @@ export const FLOWER_CATALOG: readonly FlowerItem[] = [
   },
 ] as const;
 
-export const EVOLUTION_PILLARS: readonly EvolutionPillar[] = [
-  {
-    id: 'pigment-evolution',
-    number: '01',
-    title: 'Keajaiban Pigmen Alami',
-    subtitle: 'Seni Kimia di Balik Kelopak',
-    description:
-      'Bunga tidak semata-mata berwarna indah; setiap rona adalah molekul pertahanan dan sinyal visual. Antosianin meramu spektrum merah lembayung hingga biru ungu, sementara karotenoid menghadirkan spektrum kuning mentari dan oranye hangat.',
-    scientificDetails:
-      'Pigmen ini sekaligus berfungsi sebagai tabir surya alami bagi sel reproduksi bunga dari paparan sinar ultraviolet berlebih, sembari memantulkan cahaya pada panjang gelombang khusus yang cocok dengan spektrum penglihatan mata serangga penyerbuk.',
-    iconName: 'palette',
-    tag: 'Biokimia Tanaman',
-  },
-  {
-    id: 'fibonacci-geometry',
-    number: '02',
-    title: 'Arsitektur Geometri & Simetri',
-    subtitle: 'Deret Matematika Fibonacci di Alam',
-    description:
-      'Perhatikan susunan kelopak mawar atau pusaran biji bunga matahari: semuanya mematuhi rasio emas (Golden Ratio 1.618) dan deret angka Fibonacci. Simetri radial dan bilateral ini bukan kebetulan artistik.',
-    scientificDetails:
-      'Geometri presisi ini menyediakan "helipad" pendaratan yang stabil bagi lebah dan memandu mereka langsung menuju saluran nektar terdalam melalui garis-garis petunjuk (nectar guides) yang memikat.',
-    iconName: 'sparkles',
-    tag: 'Matematika Botani',
-  },
-  {
-    id: 'co-evolution-love',
-    number: '03',
-    title: 'Aroma, Nektar & Bahasa Kasih',
-    subtitle: 'Kemitraan 130 Juta Tahun dengan Mahluk Bumi',
-    description:
-      'Bunga berevolusi bersama serangga dan burung penyerbuk (ko-evolusi). Mereka menawarkan nektar manis bergizi dan minyak atsiri harum semerbak sebagai imbalan atas bantuan membawa serbuk sari ke tempat yang baru.',
-    scientificDetails:
-      'Ketika manusia hadir, kita mengenali harmoni warna dan aroma ini bukan sekadar alat bertahan hidup tumbuhan, melainkan bahasa universal untuk mengungkapkan cinta, syukur, dan penghormatan hidup.',
-    iconName: 'heart-handshake',
-    tag: 'Ko-Evolusi Ekologis',
-  },
-] as const;
-
 export const STORY_PHILOSOPHIES: readonly StoryPhilosophy[] = [
   {
     title: 'Belajar Memperlambat Langkah',
     description:
       'Dulu aku selalu terburu-buru mengejar target harian. Bersamanya, aku belajar berhenti sejenak di tepi jalan hanya untuk mengagumi kuntum kuncup yang perlahan membuka kelopaknya.',
-    icon: 'compass',
   },
   {
     title: 'Setiap Bunga Punya Waktunya Sendiri',
     description:
       'Edelweis butuh dinginnya puncak gunung, teratai butuh ketenangan air kolam, dan sakura hanya mekar beberapa hari. Seperti kehidupan kita, tidak ada bunga yang terlambat mekar.',
-    icon: 'hourglass',
   },
   {
     title: 'Cinta yang Merawat Tanpa Menuntut',
     description:
       'Bunga tidak menuntut untuk dipetik; ia paling indah saat dirawat di tanah tempatnya bertumbuh. Begitu pula caraku belajar mencintai seseorang dengan rasa hormat dan ketulusan.',
-    icon: 'heart',
   },
 ] as const;

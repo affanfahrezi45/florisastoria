@@ -1,11 +1,10 @@
 /**
  * @file FlowerDetailModal.tsx
- * Modal Dialog Aksesibel untuk Menampilkan Ensiklopedia Lengkap Bunga
- * Mendukung Keyboard Escape, Semantic Dialog, dan WCAG 2.1 AA
+ * Modal Dialog Detail Bunga
  */
 
 import React, { useEffect } from 'react';
-import { X, MapPin, Clock, BookOpen, Sparkles, Heart, Bug } from 'lucide-react';
+import { X } from 'lucide-react';
 import { FlowerItem } from '../types/flower.types';
 
 interface FlowerDetailModalProps {
@@ -14,7 +13,6 @@ interface FlowerDetailModalProps {
 }
 
 export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, onClose }) => {
-  // Tutup modal jika tombol Escape ditekan
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') {
@@ -47,7 +45,6 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
         className="modal-content"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Tombol Tutup Silang di Kanan Atas */}
         <button
           type="button"
           onClick={onClose}
@@ -58,7 +55,6 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        {/* Gambar Header Modal */}
         <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-t-3xl bg-neutral-200 dark:bg-neutral-800">
           <img
             src={flower.imageUrl}
@@ -85,9 +81,7 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
           </div>
         </div>
 
-        {/* Konten Detail Modal */}
         <div className="p-6 sm:p-8 space-y-6">
-          {/* Asal Geografis & Era Sejarah */}
           <div
             className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl border"
             style={{
@@ -95,43 +89,34 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
               borderColor: 'var(--color-border-subtle)',
             }}
           >
-            <div className="flex items-start gap-3">
-              <MapPin className="w-5 h-5 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
-              <div>
-                <strong className="block text-xs uppercase tracking-wider font-semibold" style={{ color: 'var(--color-accent-primary)' }}>
-                  Tempat Tumbuh Asli
-                </strong>
-                <p className="text-sm mt-0.5" style={{ color: 'var(--color-text-primary)' }}>
-                  {flower.originPlace}
-                </p>
-              </div>
+            <div>
+              <strong className="block text-xs uppercase tracking-wider font-semibold" style={{ color: 'var(--color-accent-primary)' }}>
+                Tempat Tumbuh Asli
+              </strong>
+              <p className="text-sm mt-0.5" style={{ color: 'var(--color-text-primary)' }}>
+                {flower.originPlace}
+              </p>
             </div>
 
-            <div className="flex items-start gap-3">
-              <Clock className="w-5 h-5 shrink-0 mt-0.5 text-rose-500 dark:text-rose-400" />
-              <div>
-                <strong className="block text-xs uppercase tracking-wider font-semibold" style={{ color: 'var(--color-accent-warm)' }}>
-                  Jejak Era Sejarah
-                </strong>
-                <p className="text-sm mt-0.5" style={{ color: 'var(--color-text-primary)' }}>
-                  {flower.historicalEra}
-                </p>
-              </div>
+            <div>
+              <strong className="block text-xs uppercase tracking-wider font-semibold" style={{ color: 'var(--color-accent-warm)' }}>
+                Jejak Era Sejarah
+              </strong>
+              <p className="text-sm mt-0.5" style={{ color: 'var(--color-text-primary)' }}>
+                {flower.historicalEra}
+              </p>
             </div>
           </div>
 
-          {/* Kisah Sejarah & Habitat */}
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold uppercase tracking-wider flex items-center gap-2" style={{ color: 'var(--color-accent-primary)' }}>
-              <BookOpen className="w-4 h-4" />
-              <span>Kisah Sejarah, Tempat Tumbuh & Budidaya</span>
+            <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>
+              Kisah Sejarah & Tempat Tumbuh
             </h3>
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
               {flower.unifiedStory}
             </p>
           </div>
 
-          {/* Karakteristik Mekar & Makna Simbolis */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div
               className="p-4 rounded-xl border space-y-1.5"
@@ -140,9 +125,8 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
                 borderColor: 'var(--color-border-subtle)',
               }}
             >
-              <h4 className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--color-accent-primary)' }}>
-                <Sparkles className="w-4 h-4" />
-                <span>Karakteristik Mekar</span>
+              <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>
+                Karakteristik Mekar
               </h4>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
                 {flower.bloomingTrait}
@@ -156,9 +140,8 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
                 borderColor: 'var(--color-border-subtle)',
               }}
             >
-              <h4 className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--color-accent-warm)' }}>
-                <Heart className="w-4 h-4 fill-current" />
-                <span>Makna & Simbolisme</span>
+              <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-accent-warm)' }}>
+                Makna & Simbolisme
               </h4>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
                 {flower.symbolicMeaning}
@@ -166,11 +149,9 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
             </div>
           </div>
 
-          {/* Mitra Penyerbuk Alami */}
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--color-accent-primary)' }}>
-              <Bug className="w-4 h-4" />
-              <span>Mitra Simbiosis Penyerbuk Alami:</span>
+            <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>
+              Penyerbuk Alami
             </h4>
             <div className="flex flex-wrap gap-2">
               {flower.pollinators.map((pollinator, idx) => (
@@ -183,13 +164,12 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
                     color: 'var(--color-text-primary)',
                   }}
                 >
-                  🐝 {pollinator}
+                  {pollinator}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Tombol Footer Modal */}
           <div className="pt-4 border-t flex justify-end" style={{ borderColor: 'var(--color-border-subtle)' }}>
             <button
               type="button"
@@ -200,7 +180,7 @@ export const FlowerDetailModal: React.FC<FlowerDetailModalProps> = ({ flower, on
                 color: '#FFF9FA',
               }}
             >
-              Tutup Catatan Sejarah
+              Tutup
             </button>
           </div>
         </div>

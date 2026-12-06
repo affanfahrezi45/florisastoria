@@ -1,7 +1,6 @@
 /**
  * @file App.tsx
  * Komponen Utama Perakit Halaman FlorisaStoria
- * Sesuai Standar Industri CSS & TypeScript PRD v1.0.0
  */
 
 import React, { useState, useEffect } from 'react';
@@ -20,7 +19,6 @@ export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedFlower, setSelectedFlower] = useState<FlowerItem | null>(null);
 
-  // Pantau posisi scroll untuk memperbarui indikator aktif di Navbar
   useEffect(() => {
     const handleScroll = (): void => {
       const sections = ['home', 'about', 'daftar-bunga'] as const;
@@ -51,32 +49,23 @@ export const App: React.FC = () => {
         color: 'var(--color-text-primary)',
       }}
     >
-      {/* Efek Bunga/Kelopak Gugur Merah, Pink, dan Putih (Selalu Aktif) */}
       <FallingPetals />
 
-      {/* 1. Header & Navigasi Atas Rata Tengah */}
       <NavbarCenter
         currentTheme={theme}
         onToggleTheme={toggleTheme}
         activeSection={activeSection}
       />
 
-      {/* Bagian Home: Hero Full Width Tanpa Box */}
       <HomeHistorySection />
 
-      {/* 2. Konten Utama Semantik (About & Daftar Bunga) */}
       <main id="main-content" className="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-24">
-        {/* Fitur About: Cerita Personal & Hangat Menyukai Bunga Karena Sang Kekasih */}
         <AboutLoveStorySection />
-
-        {/* Fitur Daftar Bunga: CSS Grid 2 Dimensi (Baris & Kolom Simultan) */}
         <FlowerCatalogGrid onSelectFlower={setSelectedFlower} />
       </main>
 
-      {/* 3. Footer dengan Ucapan Sambutan Hangat */}
       <WarmFooter />
 
-      {/* Modal Dialog Detail Sejarah Bunga */}
       <FlowerDetailModal
         flower={selectedFlower}
         onClose={() => setSelectedFlower(null)}
@@ -86,4 +75,3 @@ export const App: React.FC = () => {
 };
 
 export default App;
-

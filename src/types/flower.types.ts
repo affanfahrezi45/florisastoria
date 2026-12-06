@@ -1,12 +1,11 @@
 /**
  * @file flower.types.ts
- * Kontrak tipe data TypeScript untuk katalog botani FlorisaStoria
- * Mengikuti standar Strict TypeScript dan prinsip immutabilitas (readonly).
+ * Kontrak tipe data TypeScript untuk katalog bunga FlorisaStoria
  */
 
 export type ThemeMode = 'light' | 'dark';
 
-export type FlowerRegion = 
+export type FlowerRegion =
   | 'Semua Wilayah'
   | 'Nusantara'
   | 'Timur Tengah'
@@ -33,20 +32,7 @@ export interface FlowerItem {
   readonly pollinators: readonly string[];
 }
 
-export interface EvolutionPillar {
-  readonly id: string;
-  readonly number: string;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly description: string;
-  readonly scientificDetails: string;
-  readonly iconName: string;
-  readonly tag: string;
-}
-
 export interface StoryPhilosophy {
   readonly title: string;
   readonly description: string;
-  readonly icon: string;
 }
-
